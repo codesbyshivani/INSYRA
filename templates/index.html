@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>INSYRA | Document Analysis</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- INSYRA HEADER -->
+        <header class="header">
+            <h1>INSYRA</h1>
+            <p class="subtitle">
+                Where Projects Start Making Sense.
+            </p>
+        </header>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="messages">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- CARD 1: DOCX UPLOAD -->
+        <main class="card upload-card">
+
+            <h2>Upload SRS Document</h2>
+
+            <p class="instruction">
+                Choose a DOCX file to analyze your project.
+            </p>
+
+            <form action="{{ url_for('upload_bp.upload_file') }}" method="POST" enctype="multipart/form-data"
+                class="upload-form">
+
+                <div class="file-drop-zone">
+
+                    <label for="file-input" class="file-label">
+
+                        <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+
+                        <span class="file-text">
+                            Choose from this device
+                        </span>
+
+                        <span class="file-limit">
+                            Select a .docx file or drag it here
+                        </span>
+
+                        <span class="file-limit">
+                            Maximum size: 16 MB
+                        </span>
+
+                    </label>
+
+                    <input type="file" id="file-input" name="file" accept=".docx" required>
+
+                    <div id="selected-file-name" class="selected-file-name"></div>
+                </div>
+
+                <div class="action-bar">
+                    <button type="submit" class="btn btn-primary">
+                        Upload Document
+                    </button>
+                </div>
+
+            </form>
+        </main>
+
+        <!-- CARD 2: DOCUMENT CONVERSION -->
+        <section class="card conversion-card">
+
+            <h2>Convert Your Document</h2>
+
+            <p class="instruction">
+                Have a PDF, text file, presentation or image?
+                Convert it into a Word document first.
+            </p>
+
+            <div class="conversion-formats">
+
+                <div class="format-item">
+                    <span class="format-label">PDF</span>
+                    <span class="format-arrow">→</span>
+                    <span class="format-label">DOCX</span>
+                </div>
+
+                <div class="format-item">
+                    <span class="format-label">TXT</span>
+                    <span class="format-arrow">→</span>
+                    <span class="format-label">DOCX</span>
+                </div>
+
+                <div class="format-item">
+                    <span class="format-label">PPTX</span>
+                    <span class="format-arrow">→</span>
+                    <span class="format-label">DOCX</span>
+                </div>
+
+                <div class="format-item">
+                    <span class="format-label">JPG / PNG</span>
+                    <span class="format-arrow">→</span>
+                    <span class="format-label">DOCX</span>
+                </div>
+
+            </div>
+
+            <form action="{{ url_for('upload_bp.convert_document') }}" method="POST" enctype="multipart/form-data"
+                class="conversion-form">
+
+                <div class="file-drop-zone conversion-drop-zone">
+
+                    <label for="convert-input" class="file-label">
+
+                        <svg class="upload-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+
+                        <span class="file-text">
+                            Choose a document to convert
+                        </span>
+
+                        <span class="file-limit">
+                            PDF, TXT, PPTX, JPG or PNG
+                        </span>
+
+                    </label>
+
+                    <input type="file" id="convert-input" name="convert_file" accept=".pdf,.txt,.pptx,.jpg,.jpeg,.png"
+                        required>
+
+                    <div id="convert-file-name" class="selected-file-name"></div>
+
+                </div>
+
+                <div class="action-bar">
+                    <button type="submit" class="btn btn-primary">
+                        Convert to DOCX
+                    </button>
+                </div>
+
+            </form>
+
+            <p class="conversion-note">
+                After conversion, download the DOCX file and upload
+                it using the first section above.
+            </p>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>
+                INSYRA &bull; Where Projects Start Making Sense.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        function showSelectedFile(inputId, displayId) {
+            const input = document.getElementById(inputId);
+            const display = document.getElementById(displayId);
+
+            if (!input || !display) return;
+
+            input.addEventListener("change", function () {
+                if (this.files && this.files.length > 0) {
+                    display.textContent =
+                        "Selected: " + this.files[0].name;
+                } else {
+                    display.textContent = "";
+                }
+            });
+        }
+
+        showSelectedFile("file-input", "selected-file-name");
+        showSelectedFile("convert-input", "convert-file-name");
+    </script>
+
+</body>
+
+</html>

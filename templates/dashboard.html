@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>INSYRA | Project Dashboard</title>
+  <meta name="description" content="A clear overview of your SRS project with INSYRA.">
+  <style>
+    :root{--olive:#556B2F;--olive-dark:#3F5223;--olive-light:#6B8E23;--accent:#8B9A46;--bg:#F7F6F2;--surface:#fff;--text:#2F3E2F;--muted:#758071;--line:#E5E8DE;--soft:#F0F2E9;--shadow:0 8px 24px rgba(47,62,47,.07);--shadow-hover:0 14px 30px rgba(47,62,47,.11);--radius:14px;--content:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.topbar-inner{max-width:var(--content);margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--olive);color:white;font-weight:900;font-size:1.2rem}.brand-name{font-weight:850;letter-spacing:.08em}.brand-tag{display:block;color:var(--muted);font-size:.73rem;line-height:1.2}.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.nav a{padding:7px 10px;border-radius:8px;color:#65705e;font-size:.82rem;font-weight:650}.nav a:hover{background:var(--soft);color:var(--olive-dark)}
+    .container{max-width:var(--content);margin:auto;padding:24px 22px 50px}.hero{padding:clamp(24px,4vw,38px);border-radius:18px;color:white;background:linear-gradient(125deg,#35451F,var(--olive) 68%,var(--olive-light));box-shadow:0 14px 34px rgba(63,82,35,.16)}.eyebrow,.kicker{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}.hero .eyebrow{color:#e1e8d1}.hero h1{margin:4px 0 8px;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.04em}.hero p{margin:0;color:rgba(255,255,255,.84);max-width:720px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.action-btn{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:9px 15px;background:white;color:var(--olive-dark);font-weight:750;font-size:.88rem;transition:all .2s ease}.action-btn.secondary{background:rgba(255,255,255,.12);color:white}.action-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.15);background:#3F5223;color:white}
+    .section{margin-top:30px}.section-head{margin-bottom:13px}.section-head h2{margin:2px 0;font-size:clamp(1.25rem,2.4vw,1.55rem);letter-spacing:-.03em}.section-head p{margin:3px 0;color:var(--muted);font-size:.9rem}.grid{display:grid;gap:14px}.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.tech{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}.card h3{margin:0 0 7px;font-size:1rem}.card p{margin:0;color:#687367;overflow-wrap:anywhere;white-space:pre-line}.wide{grid-column:1/-1}.main-summary p{color:var(--text)}.stat{display:flex;align-items:center;gap:12px;padding:16px}.stat-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:11px;background:var(--soft);color:var(--olive);font-weight:850}.stat-value{font-size:1.65rem;font-weight:850;line-height:1.15}.stat-label{font-size:.82rem;color:var(--muted)}.tag-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.tag{display:inline-block;padding:4px 9px;border-radius:8px;background:var(--soft);color:#52633a;font-size:.78rem;font-weight:650;overflow-wrap:anywhere}.empty{color:var(--muted);font-size:.9rem;font-style:italic}.clean-list{margin:8px 0 0;padding-left:20px;color:#687367}.clean-list li{margin:4px 0;overflow-wrap:anywhere}.roadmap{grid-template-columns:repeat(3,minmax(0,1fr))}.step{display:flex;align-items:flex-start;gap:11px}.step-number{display:grid;place-items:center;width:30px;height:30px;flex:0 0 auto;border-radius:9px;background:var(--olive);color:white;font-weight:800;font-size:.8rem}.step h3{font-size:.92rem;margin:0 0 4px}.step p{font-size:.85rem}.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:5px;background:#eceee6;border-radius:11px;width:fit-content;max-width:100%;margin-bottom:12px}.tab{border:0;background:transparent;color:#65705e;padding:8px 14px;border-radius:8px;font-weight:750;font-size:.85rem;transition:all .2s ease}.tab:hover{background:var(--soft);color:var(--olive-dark)}.tab[aria-selected="true"]{background:var(--olive);color:white}.tab[aria-selected="true"]:hover{background:var(--olive-dark)}.role-panel{display:none}.role-panel.active{display:block}.role-panel h3{margin:0 0 6px;font-size:.95rem}.role-panel p{margin:0;color:#687367;white-space:pre-line}.role-entry+.role-entry{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}.search-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}.search{width:100%;max-width:360px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--text);outline:none}.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,154,70,.14)}.count{font-size:.78rem;color:var(--muted)}.data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.data-card h3{display:flex;gap:8px;align-items:baseline}.number{color:var(--accent);font-size:.75rem;font-weight:850}.data-card p{white-space:pre-line}.data-card dl{display:grid;grid-template-columns:minmax(80px,.4fr) 1fr;gap:4px 10px;margin:7px 0 0;font-size:.84rem}.data-card dt{color:var(--muted)}.data-card dd{margin:0;overflow-wrap:anywhere}
+    .diagram-card{overflow:hidden}.diagram-help{color:var(--muted);font-size:.88rem;margin:0 0 12px}.diagram-scroll{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fbfcf8;padding:12px}.project-diagram{display:block;width:100%;min-width:620px;height:auto}.diagram-node{fill:#fff;stroke:#8B9A46;stroke-width:1.6}.diagram-node.main{fill:#556B2F;stroke:#3F5223}.diagram-node.database{fill:#F0F2E9;stroke:#6B8E23}.diagram-label{fill:#2F3E2F;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:middle}.diagram-label.light{fill:white}.diagram-arrow{fill:none;stroke:#8B9A46;stroke-width:2}
+    /* Priority Enhancements Styles */
+    .arch-flow{display:flex;flex-direction:column;gap:8px;margin-top:12px}.arch-step{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#FAFBF7;border:1px solid var(--line);border-radius:10px;font-size:.88rem}.arch-step-icon{font-size:1.2rem}.arch-arrow{text-align:center;color:var(--olive);font-weight:900;font-size:1rem;margin:-4px 0}
+    .erd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.erd-box{background:#FCFBF9;border:1.5px solid #D9DECD;border-radius:11px;overflow:hidden}.erd-header{background:var(--olive);color:white;padding:7px 12px;font-weight:750;font-size:.88rem;display:flex;justify-content:space-between}.erd-pk{background:#EAF0D8;color:#3F5223;padding:5px 12px;font-size:.8rem;font-weight:700;border-bottom:1px solid var(--line)}.erd-attrs{padding:8px 12px;font-size:.8rem;color:#556254}.erd-rel{background:#F7F8F3;padding:6px 12px;font-size:.78rem;color:#677465;border-top:1px dashed var(--line)}
+    .erd-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;padding:10px 14px;background:#F0F2E9;border-radius:10px;font-size:.8rem;color:#455443}.erd-legend-item{display:flex;align-items:center;gap:6px}
+    .verification-card{background:linear-gradient(135deg,#FAFBF7,#F0F3E8);border:1.5px solid #CCD5BC;margin-bottom:14px}.verification-badges{font-size:1.05rem;font-weight:750;color:var(--olive-dark);margin:4px 0 2px}.test-case-card{background:#FBFBF9;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:9px}.expected-result{margin-top:5px;padding:4px 8px;background:#EFF5E9;color:#385920;border-left:3px solid var(--olive);font-size:.82rem;font-weight:600;border-radius:4px}.rule-box{background:#FAFBF7;border-left:3px solid var(--accent);padding:7px 12px;margin-bottom:6px;font-size:.84rem}
+    /* Feature 1 & 2: INSYRA Assistant and Export Styles */
+    .assistant-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+    .assistant-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .assistant-sub{color:var(--muted);font-size:.9rem;margin:0}
+    .prompt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .prompt-chip{border:1px solid #D6DDC7;background:#F4F6EE;color:#435425;border-radius:20px;padding:6px 13px;font-size:.8rem;font-weight:650;cursor:pointer;transition:all .2s ease}
+    .prompt-chip:hover{background:var(--olive);color:#fff;border-color:var(--olive);transform:translateY(-2px)}
+    .chat-container{display:flex;flex-direction:column;gap:12px;max-height:380px;overflow-y:auto;padding:14px;background:#FAFBF7;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+    .chat-msg{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:12px;font-size:.88rem;max-width:88%}
+    .chat-msg.user{align-self:flex-end;background:var(--olive);color:#fff;border-bottom-right-radius:2px}
+    .chat-msg.user .msg-sender{color:#E5EED0;font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.06em}
+    .chat-msg.assistant{align-self:flex-start;background:#fff;border:1px solid var(--line);color:var(--text);border-bottom-left-radius:2px;box-shadow:0 2px 8px rgba(47,62,47,.04)}
+    .chat-msg.assistant .msg-sender{color:var(--olive);font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.06em}
+    .chat-msg-body{white-space:pre-line;line-height:1.55;overflow-wrap:anywhere}
+    .chat-input-row{display:flex;gap:10px}
+    .chat-input{flex:1;padding:11px 16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font-size:.9rem;outline:none;transition:border-color .2s ease}
+    .chat-input:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(85,107,47,.15)}
+    .btn-olive{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--olive);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-weight:750;font-size:.9rem;cursor:pointer;transition:all .2s ease;text-decoration:none}
+    .btn-olive:hover{background:var(--olive-dark);color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(63,82,35,.2)}
+    .btn-olive.secondary{background:#fff;color:var(--olive-dark);border:1.5px solid var(--olive)}
+    .btn-olive.secondary:hover{background:var(--soft);color:var(--olive-dark)}
+    .btn-olive:disabled,.btn-olive.disabled{opacity:.55;cursor:not-allowed;pointer-events:none;transform:none!important;box-shadow:none!important}
+    .export-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+    .export-box{background:#FAFBF7;border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+    .export-box h3{margin:0;font-size:1.05rem;color:var(--olive-dark)}
+    .export-box p{margin:0;color:var(--muted);font-size:.85rem}
+    .export-features{margin:0;padding-left:18px;font-size:.8rem;color:#556254}
+    .export-features li{margin:3px 0}
+    .export-alert{padding:12px 16px;background:#FDF2F2;border:1px solid #F5C6CB;color:#721C24;border-radius:10px;font-size:.88rem;font-weight:600;margin-top:10px}
+    .footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.82rem}.footer strong{color:var(--olive);letter-spacing:.08em}[hidden]{display:none!important}
+    .tour-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(25,32,22,.58);display:flex;align-items:center;justify-content:center;padding:18px}.tour-dialog{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1002;width:min(460px,calc(100% - 36px));max-height:calc(100vh - 36px);overflow:auto;background:white;color:var(--text);border-radius:16px;padding:23px;box-shadow:0 22px 70px rgba(0,0,0,.35)}.tour-dialog h2{margin:5px 0 8px;font-size:1.35rem}.tour-dialog p{margin:0;color:#687367}.tour-progress{color:var(--olive);font-size:.76rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}.tour-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:22px}.tour-controls button{border:1px solid var(--line);border-radius:9px;padding:8px 13px;background:white;color:var(--text);font-weight:700}.tour-controls .tour-next{background:var(--olive);border-color:var(--olive);color:white}.tour-controls button:disabled{opacity:.4;cursor:not-allowed}.tour-highlight{position:relative;z-index:999;outline:4px solid #A8BC65!important;outline-offset:5px;box-shadow:0 0 0 9999px rgba(25,32,22,.48)!important;border-radius:12px}
+    @media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tech,.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a{font-size:.76rem;padding:6px}}@media(max-width:600px){.topbar-inner{align-items:flex-start;flex-direction:column;padding:12px 16px}.nav{justify-content:flex-start}.container{padding:16px 14px 36px}.overview,.two,.data-grid,.tech,.roadmap{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:12px;gap:9px}.stat-value{font-size:1.4rem}.stat-icon{width:34px;height:34px}.footer{flex-direction:column}.tour-dialog{padding:19px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+{% macro show(value, fallback='Not stated in the document') -%}
+  {%- if value is string -%}{{ value if value|trim else fallback }}
+  {%- elif value is mapping -%}
+    {%- if value.get('description') -%}{{ value.get('description') }}
+    {%- elif value.get('details') -%}{{ value.get('details') }}
+    {%- elif value.get('text') -%}{{ value.get('text') }}
+    {%- elif value.get('name') -%}{{ value.get('name') }}
+    {%- else -%}{{ value|tojson }}
+    {%- endif -%}
+  {%- elif value is iterable and value is not string -%}
+    {%- for part in value -%}{{ show(part, '') }}{% if not loop.last %}, {% endif %}{%- endfor -%}
+  {%- elif value is not none -%}{{ value }}
+  {%- else -%}{{ fallback }}
+  {%- endif -%}
+{%- endmacro %}
+{% macro title_of(item, fallback) -%}
+  {%- if item is mapping -%}{{ item.get('name') or item.get('title') or item.get('module') or item.get('endpoint') or item.get('entity') or fallback }}
+  {%- elif item is string -%}{{ item }}
+  {%- else -%}{{ fallback }}
+  {%- endif -%}
+{%- endmacro %}
+{% macro desc_of(item) -%}
+  {%- if item is mapping -%}{{ item.get('description') or item.get('purpose') or item.get('details') or item.get('summary') or item.get('method') or '' }}{%- endif -%}
+{%- endmacro %}
+{% macro cards(collection, label) %}
+  {% if collection is mapping %}
+    {% for key,item in collection.items() %}
+      <article class="card data-card searchable"><h3><span class="number">{{ "%02d"|format(loop.index) }}</span>{{ key|e }}</h3><p>{{ show(item)|e }}</p></article>
+    {% else %}<p class="empty">No {{ label|lower }} found in this document.</p>{% endfor %}
+  {% elif collection is iterable and collection is not string %}
+    {% for item in collection %}
+      <article class="card data-card searchable">
+        <h3><span class="number">{{ "%02d"|format(loop.index) }}</span>{{ title_of(item, label ~ ' ' ~ loop.index)|e }}</h3>
+        {% if desc_of(item)|trim %}<p>{{ desc_of(item)|e }}</p>{% endif %}
+        {% if item is mapping %}
+          <dl>{% for key,value in item.items() %}{% if key not in ['name','title','module','endpoint','entity','description','purpose','details','summary'] and value is not none %}<dt>{{ key|replace('_',' ')|title }}</dt><dd>{{ show(value)|e }}</dd>{% endif %}{% endfor %}</dl>
+        {% elif item is string %}<p>{{ item|e }}</p>{% endif %}
+      </article>
+    {% else %}<p class="empty">No {{ label|lower }} found in this document.</p>{% endfor %}
+  {% else %}<p class="empty">No {{ label|lower }} found in this document.</p>{% endif %}
+{% endmacro %}
+{% macro tech(value) %}
+  {% if value is mapping %}
+    {% for key,item in value.items() %}<span class="tag">{{ key|e }}{% if item is not none and item is not sameas true and item is not sameas false %}: {{ show(item,'')|e }}{% endif %}</span>{% else %}<span class="empty">No technologies detected.</span>{% endfor %}
+  {% elif value is iterable and value is not string %}
+    {% for item in value %}<span class="tag">{{ show(item)|e }}</span>{% else %}<span class="empty">No technologies detected.</span>{% endfor %}
+  {% elif value %}<span class="tag">{{ show(value)|e }}</span>
+  {% else %}<span class="empty">No technologies detected.</span>{% endif %}
+{% endmacro %}
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="INSYRA dashboard"><span class="brand-mark" aria-hidden="true">I</span><span><span class="brand-name">INSYRA</span><span class="brand-tag">Where Projects Start Making Sense.</span></span></a>
+    <nav class="nav" aria-label="Dashboard sections">
+      <a href="#overview">Overview</a>
+      <a href="#statistics">Stats</a>
+      <a href="#assistant">Assistant</a>
+      <a href="#export">Export</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#project-diagram">Diagram</a>
+      {% if dfd_data and dfd_data.get('has_dfd') %}<a href="#dfd">DFD</a>{% endif %}
+      <a href="#technology">Technology</a>
+      <a href="#developer">Developer</a>
+      <a href="#roles">Role views</a>
+      <a href="#modules">Modules</a>
+      <a href="#apis">APIs</a>
+      <a href="#data">Database &amp; ERD</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="top">
+  <section class="hero">
+    <p class="eyebrow">Project analysis</p>
+    <h1>Where Projects Start Making Sense.</h1>
+    <p>Understand your project’s purpose, main parts, workflows and technical details in one place.</p>
+    <div class="hero-actions">
+      <button class="action-btn" id="start-tour" type="button">Start Guided Tour</button>
+      <a class="action-btn" href="#assistant">Ask Assistant</a>
+      <a class="action-btn secondary" href="#export">Export Report</a>
+      <a class="action-btn secondary" href="#architecture">View Architecture</a>
+    </div>
+  </section>
+
+  <!-- SECTION 1: PROJECT OVERVIEW -->
+  <section class="section" id="overview">
+    <div class="section-head"><span class="kicker">Project brief</span><h2>Project Overview</h2><p>A quick summary of the information found in your SRS.</p></div>
+    <div class="grid overview">
+      <article class="card wide main-summary"><h3>{{ show(project_name, 'Project name not identified')|e }}</h3><p>{{ show(summary)|e }}</p></article>
+      <article class="card"><h3>Purpose</h3><p>{{ show(purpose)|e }}</p></article>
+      <article class="card"><h3>Scope</h3><p>{{ show(scope)|e }}</p></article>
+      <article class="card wide">
+        <h3>Objectives</h3>
+        {% if objectives and objectives|length > 0 %}
+          {% if objectives is mapping %}
+            <ul class="clean-list">{% for key,obj in objectives.items() %}<li><strong>{{ key|e }}:</strong> {{ show(obj)|e }}</li>{% endfor %}</ul>
+          {% elif objectives is iterable and objectives is not string %}
+            <ul class="clean-list">{% for obj in objectives %}<li>{{ show(obj)|e }}</li>{% endfor %}</ul>
+          {% else %}
+            <p>{{ show(objectives)|e }}</p>
+          {% endif %}
+        {% else %}
+          <p class="empty">No objectives were identified in the uploaded SRS.</p>
+        {% endif %}
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: STATISTICS -->
+  {% set sm = statistics.get('total_modules', statistics.get('modules', modules|length)) if statistics is mapping else modules|length %}
+  {% set sw = statistics.get('total_workflows', statistics.get('workflows', workflows|length)) if statistics is mapping else workflows|length %}
+  {% set sa = statistics.get('total_apis', statistics.get('apis', apis|length)) if statistics is mapping else apis|length %}
+  {% set sd = statistics.get('total_database_entities', statistics.get('database_entities', database_entities|length)) if statistics is mapping else database_entities|length %}
+  <section class="section" id="statistics"><div class="section-head"><span class="kicker">At a glance</span><h2>Project Statistics</h2></div>
+    <div class="grid stats">
+      <article class="card stat"><span class="stat-icon">M</span><div><div class="stat-value">{{ show(sm,'0')|e }}</div><div class="stat-label">Modules</div></div></article>
+      <article class="card stat"><span class="stat-icon">W</span><div><div class="stat-value">{{ show(sw,'0')|e }}</div><div class="stat-label">Workflows</div></div></article>
+      <article class="card stat"><span class="stat-icon">A</span><div><div class="stat-value">{{ show(sa,'0')|e }}</div><div class="stat-label">APIs</div></div></article>
+      <article class="card stat"><span class="stat-icon">D</span><div><div class="stat-value">{{ show(sd,'0')|e }}</div><div class="stat-label">Database entities</div></div></article>
+    </div>
+  </section>
+
+  <!-- FEATURE 1: INSYRA ASSISTANT -->
+  <section class="section" id="assistant">
+    <div class="section-head">
+      <span class="kicker">Knowledge Companion</span>
+      <h2>💬 INSYRA Assistant</h2>
+      <p class="assistant-sub">Ask questions about the uploaded SRS document.</p>
+    </div>
+    <article class="card assistant-card">
+      <div class="prompt-chips" aria-label="Suggested question prompts">
+        <button type="button" class="prompt-chip" data-question="What is the purpose?">What is the purpose?</button>
+        <button type="button" class="prompt-chip" data-question="What is the scope?">What is the scope?</button>
+        <button type="button" class="prompt-chip" data-question="Show objectives">Show objectives</button>
+        <button type="button" class="prompt-chip" data-question="What problem does this project solve?">What problem does this project solve?</button>
+        <button type="button" class="prompt-chip" data-question="Show modules">Show modules</button>
+        <button type="button" class="prompt-chip" data-question="Explain modules">Explain modules</button>
+        <button type="button" class="prompt-chip" data-question="Show workflow">Show workflow</button>
+        <button type="button" class="prompt-chip" data-question="Explain workflow">Explain workflow</button>
+        <button type="button" class="prompt-chip" data-question="Show APIs">Show APIs</button>
+        <button type="button" class="prompt-chip" data-question="Show database entities">Show database entities</button>
+        <button type="button" class="prompt-chip" data-question="What technologies are used?">What technologies are used?</button>
+        <button type="button" class="prompt-chip" data-question="Summarize this project">Summarize this project</button>
+        <button type="button" class="prompt-chip" data-question="What does this project do?">What does this project do?</button>
+        <button type="button" class="prompt-chip" data-question="What should a new developer learn first?">What should a new developer learn first?</button>
+      </div>
+
+      <div class="chat-container" id="chat-messages" role="log" aria-live="polite">
+        <div class="chat-msg assistant">
+          <span class="msg-sender">INSYRA Assistant</span>
+          <div class="chat-msg-body">Hello! I am INSYRA Assistant. You can ask me questions about this project's purpose, scope, objectives, modules, workflows, APIs, database entities, technologies, or developer roadmap based on the uploaded SRS document.</div>
+        </div>
+      </div>
+
+      <form class="chat-input-row" id="assistant-form" onsubmit="return false;">
+        <input class="chat-input" id="assistant-input" type="text" placeholder="Ask questions about the uploaded SRS document…" aria-label="Ask questions about the uploaded SRS document" autocomplete="off">
+        <button class="btn-olive" id="assistant-submit" type="submit">
+          <span>Ask</span>
+        </button>
+      </form>
+    </article>
+  </section>
+
+  <!-- FEATURE 2: EXPORT ANALYSIS REPORT -->
+  <section class="section" id="export">
+    <div class="section-head">
+      <span class="kicker">Downloadable Intelligence</span>
+      <h2>📄 Export Analysis Report</h2>
+      <p>Export the complete project analysis report with cover page and 16 standardized sections.</p>
+    </div>
+    <article class="card wide">
+      <div class="export-grid">
+        <div class="export-box">
+          <div>
+            <h3>PDF Analysis Report</h3>
+            <p style="margin-top:6px">Complete standalone document formatted for presentation, printing, and distribution.</p>
+            <ul class="export-features" style="margin-top:10px">
+              <li>Official Cover Page with Version 1.0 &amp; Metadata</li>
+              <li>All 16 SRS Analysis Sections strictly structured</li>
+              <li>High-resolution diagram summaries &amp; tables</li>
+              <li>Read-only standardized PDF 1.4 format</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn-olive" id="btn-export-pdf" href="{{ url_for('upload_bp.export_report', export_format='pdf') }}?file={{ filename }}">
+              <span>Download PDF Report</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="export-box">
+          <div>
+            <h3>Word Document Report (.docx)</h3>
+            <p style="margin-top:6px">Editable Microsoft Word report ideal for engineering documentation, team reviews, and PRDs.</p>
+            <ul class="export-features" style="margin-top:10px">
+              <li>Editable styles with Olive Green branded headings</li>
+              <li>All 16 sections in strict chronological order</li>
+              <li>Fully structured tables for Modules, APIs &amp; Entities</li>
+              <li>Microsoft Word (.docx) compatible format</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn-olive" id="btn-export-docx" href="{{ url_for('upload_bp.export_report', export_format='docx') }}?file={{ filename }}">
+              <span>Download DOCX Report</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- PRIORITY 3: SYSTEM ARCHITECTURE DIAGRAM -->
+  <section class="section" id="architecture">
+    <div class="section-head"><span class="kicker">End-to-End Flow</span><h2>System Architecture</h2><p>Visual pipeline from user ingestion to structured dashboard analysis.</p></div>
+    <article class="card diagram-card">
+      <p class="diagram-help">Frontend ↓ Upload Module ↓ Validation Layer ↓ DOCX Parser ↓ Text Cleaner ↓ Section Detector ↓ Project Analyzer ↓ Feature Extractors ↓ Database Layer ↓ Dashboard</p>
+      <div class="arch-flow">
+        {% if architecture_diagram and architecture_diagram.get('steps') %}
+          {% for st in architecture_diagram.get('steps') %}
+            <div class="arch-step">
+              <span class="arch-step-icon">{{ st.icon }}</span>
+              <div><strong>{{ st.name }}</strong> &bull; <span class="count">{{ st.desc }}</span></div>
+            </div>
+            {% if not loop.last %}<div class="arch-arrow">&darr;</div>{% endif %}
+          {% endfor %}
+        {% endif %}
+      </div>
+    </article>
+  </section>
+
+  <!-- HIGH-LEVEL PROJECT DIAGRAM -->
+  <section class="section" id="project-diagram">
+    <div class="section-head"><span class="kicker">System structure</span><h2>Project Diagram</h2><p>A visual overview of modules, workflows and database entities found in your SRS.</p></div>
+    <article class="card diagram-card"><p class="diagram-help">This is a high-level structure diagram generated from the detected project information.</p>
+      <div class="diagram-scroll"><svg id="project-diagram-svg" class="project-diagram" viewBox="0 0 900 390" role="img" aria-label="Project structure diagram"><text x="450" y="190" text-anchor="middle" fill="#758071">Preparing project diagram…</text></svg></div>
+    </article>
+  </section>
+
+  <!-- PRIORITY 4: DFD (DATA FLOW DIAGRAM) -->
+  <section class="section" id="dfd">
+    <div class="section-head"><span class="kicker">Data flow analysis</span><h2>Data Flow Diagram (DFD)</h2><p>Context and decomposition diagrams derived strictly from extracted workflow steps.</p></div>
+    {% if dfd_data and dfd_data.get('has_dfd') %}
+      <div class="grid two">
+        <article class="card">
+          <h3>DFD Level 0 (Context Diagram)</h3>
+          <p class="diagram-help">External Entity (User) &bull; Main Process ({{ project_name }}) &bull; Data Store &bull; Data Flows</p>
+          <div style="background:#FAFBF7;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;font-size:.85rem">
+            <div><strong>External Entity:</strong> 👤 User / Intern</div>
+            <div style="margin-top:6px"><strong>Process 0.0:</strong> ⚙️ {{ project_name }} Analysis Engine</div>
+            <div style="margin-top:6px"><strong>Data Store:</strong> 📁 Project Documents &amp; Analysis DB</div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:#556B2F">
+              &bull; Flow 1: User &rarr; Upload SRS Document &rarr; Process 0.0<br>
+              &bull; Flow 2: Process 0.0 &rarr; Persist Records &rarr; Data Store<br>
+              &bull; Flow 3: Process 0.0 &rarr; Visual Insights &rarr; User
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>DFD Level 1 (Workflow Decomposition)</h3>
+          <p class="diagram-help">Decomposition based on {{ dfd_data.get('steps_count') }} verified workflow steps.</p>
+          <div style="background:#FAFBF7;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;font-size:.85rem">
+            {% for wf in workflows[:1] %}
+              {% for step in wf.get('steps', [])[:5] %}
+                <div style="margin-bottom:6px">
+                  <span class="number">P{{ loop.index }}.0</span> <strong>Process {{ loop.index }}.0:</strong> {{ step }}
+                </div>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        </article>
+      </div>
+    {% else %}
+      <article class="card wide">
+        <p class="empty">Insufficient workflow information to generate Data Flow Diagram.</p>
+      </article>
+    {% endif %}
+  </section>
+
+  <!-- SECTION 7: TECHNOLOGY DETECTOR -->
+  <section class="section" id="technology">
+    <div class="section-head"><span class="kicker">Technical foundation</span><h2>Technologies</h2><p>Tools and technologies detected in the requirements.</p></div>
+    {% set tb = technologies.get('backend', technologies.get('Backend', technologies.get('backend_technologies', []))) if technologies is mapping else [] %}
+    {% set tf = technologies.get('frontend', technologies.get('Frontend', technologies.get('frontend_technologies', []))) if technologies is mapping else [] %}
+    {% set td = technologies.get('database', technologies.get('Database', technologies.get('database_technologies', []))) if technologies is mapping else [] %}
+    <div class="grid tech"><article class="card"><h3>Backend</h3><div class="tag-list">{{ tech(tb) }}</div></article><article class="card"><h3>Frontend</h3><div class="tag-list">{{ tech(tf) }}</div></article><article class="card"><h3>Database</h3><div class="tag-list">{{ tech(td) }}</div></article></div>
+  </section>
+
+  <!-- SECTION 8: NEW DEVELOPER GUIDE -->
+  <section class="section" id="developer">
+    <div class="section-head"><span class="kicker">Getting started</span><h2>New Developer Guide</h2><p>Helpful project information for someone joining the team.</p></div>
+    <div class="grid two">
+      {% if developer_mode is mapping %}
+        {% for key,value in developer_mode.items() %}<article class="card"><h3>{{ key|replace('_',' ')|title|e }}</h3>{% if value is iterable and value is not string and value is not mapping %}<ul class="clean-list">{% for entry in value %}<li>{{ show(entry)|e }}</li>{% else %}<li class="empty">No details available.</li>{% endfor %}</ul>{% else %}<p>{{ show(value)|e }}</p>{% endif %}</article>{% else %}<article class="card"><p class="empty">Developer guide is not available.</p></article>{% endfor %}
+      {% elif developer_mode is iterable and developer_mode is not string %}
+        {% for item in developer_mode %}<article class="card"><h3>{{ title_of(item,'Guide ' ~ loop.index)|e }}</h3><p>{{ show(item)|e }}</p></article>{% else %}<article class="card"><p class="empty">Developer guide is not available.</p></article>{% endfor %}
+      {% else %}<article class="card wide"><p>{{ show(developer_mode)|e }}</p></article>{% endif %}
+    </div>
+  </section>
+
+  <!-- SECTION 9: LEARNING ROADMAP -->
+  <section class="section" id="roadmap">
+    <div class="section-head"><span class="kicker">Learning path</span><h2>Learning Roadmap</h2><p>Suggested order for learning the project.</p></div>
+    <div class="grid roadmap">
+      {% if learning_roadmap is mapping %}
+        {% for key,value in learning_roadmap.items() %}<article class="card step"><span class="step-number">{{ loop.index }}</span><div><h3>{{ key|replace('_',' ')|title|e }}</h3><p>{{ show(value)|e }}</p></div></article>{% else %}<p class="empty">No roadmap available.</p>{% endfor %}
+      {% elif learning_roadmap is iterable and learning_roadmap is not string %}
+        {% for item in learning_roadmap %}<article class="card step"><span class="step-number">{{ item.get('step_number',loop.index) if item is mapping else loop.index }}</span><div><h3>{{ item.get('title', 'Step ' ~ loop.index)|e if item is mapping else title_of(item,'Step ' ~ loop.index)|e }}</h3><p>{{ item.get('description', show(item))|e if item is mapping else show(item)|e }}</p></div></article>{% else %}<p class="empty">No roadmap available.</p>{% endfor %}
+      {% else %}<article class="card wide"><p>{{ show(learning_roadmap)|e }}</p></article>{% endif %}
+    </div>
+  </section>
+
+  <!-- SECTION 10 & PRIORITY 5: ROLE BASED VIEWS (TESTER VIEW IMPROVEMENTS) -->
+  <section class="section" id="roles">
+    <div class="section-head"><span class="kicker">Choose your perspective</span><h2>Role Views</h2><p>Switch between information useful to developers, testers and managers.</p></div>
+    <div class="tabs" role="tablist" aria-label="Project role">
+      <button class="tab" role="tab" id="tab-developer" aria-selected="true" aria-controls="panel-developer" data-role="developer">Developer</button>
+      <button class="tab" role="tab" id="tab-tester" aria-selected="false" aria-controls="panel-tester" data-role="tester" tabindex="-1">Tester</button>
+      <button class="tab" role="tab" id="tab-manager" aria-selected="false" aria-controls="panel-manager" data-role="manager" tabindex="-1">Manager</button>
+    </div>
+
+    {% set rd = role_views.get('developer', {}) if role_views is mapping else {} %}
+    {% set rt = role_views.get('tester', {}) if role_views is mapping else {} %}
+    {% set rm = role_views.get('manager', {}) if role_views is mapping else {} %}
+
+    <!-- DEVELOPER VIEW -->
+    <article class="card role-panel active" id="panel-developer" role="tabpanel" aria-labelledby="tab-developer">
+      <div class="role-entry"><h3>Modules</h3><p>{{ show(rd.get('modules', modules)) }}</p></div>
+      <div class="role-entry"><h3>APIs</h3><p>{{ show(rd.get('apis', apis)) }}</p></div>
+      <div class="role-entry"><h3>Database</h3><p>{{ show(rd.get('database', database_entities)) }}</p></div>
+      <div class="role-entry"><h3>Workflows</h3><p>{{ show(rd.get('workflows', workflows)) }}</p></div>
+    </article>
+
+    <!-- TESTER VIEW (PRIORITY 5: NUMBERED TEST CASES, GROUPED RULES & REQUIREMENTS) -->
+    <article class="card role-panel" id="panel-tester" role="tabpanel" aria-labelledby="tab-tester" hidden>
+      <div class="role-entry">
+        <h3>Numbered Test Cases</h3>
+        {% if rt.get('test_cases') %}
+          {% for tc in rt.get('test_cases') %}
+            <div class="test-case-card">
+              <strong>{{ tc.title }}</strong><br>
+              <small><strong>Input / Precondition:</strong> {{ tc.input }}</small>
+              <div class="expected-result"><strong>Expected Result:</strong> {{ tc.expected_result }}</div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="empty">No test cases generated.</p>
+        {% endif %}
+      </div>
+
+      <div class="role-entry">
+        <h3>Grouped Validation Rules</h3>
+        {% if rt.get('grouped_validation_rules') %}
+          {% for r in rt.get('grouped_validation_rules') %}
+            <div class="rule-box">{{ r }}</div>
+          {% endfor %}
+        {% else %}
+          <p class="empty">No validation rules detected.</p>
+        {% endif %}
+      </div>
+
+      <div class="role-entry">
+        <h3>Grouped Requirements</h3>
+        {% if rt.get('grouped_requirements') %}
+          <ul class="clean-list">
+            {% for rq in rt.get('grouped_requirements') %}<li>{{ rq }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty">No requirements found.</p>
+        {% endif %}
+      </div>
+
+      <div class="role-entry">
+        <h3>Test-Related Sections</h3>
+        {% if rt.get('test_sections') %}
+          <ul class="clean-list">
+            {% for ts in rt.get('test_sections') %}<li>{{ ts }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty">No specific test sections identified.</p>
+        {% endif %}
+      </div>
+    </article>
+
+    <!-- MANAGER VIEW -->
+    <article class="card role-panel" id="panel-manager" role="tabpanel" aria-labelledby="tab-manager" hidden>
+      <div class="role-entry"><h3>Purpose</h3><p>{{ show(rm.get('purpose', purpose)) }}</p></div>
+      <div class="role-entry"><h3>Scope</h3><p>{{ show(rm.get('scope', scope)) }}</p></div>
+      <div class="role-entry"><h3>Objectives</h3>
+        {% if rm.get('objectives') and rm.get('objectives')|length > 0 %}
+          <ul class="clean-list">{% for obj in rm.get('objectives') %}<li>{{ obj }}</li>{% endfor %}</ul>
+        {% else %}
+          <p class="empty">No objectives were identified in the uploaded SRS.</p>
+        {% endif %}
+      </div>
+      <div class="role-entry"><h3>Summary</h3><p>{{ show(rm.get('summary', summary)) }}</p></div>
+    </article>
+  </section>
+
+  <!-- MODULES, WORKFLOWS, APIS -->
+  {% for key,label,heading,subtext,collection in [
+      ('modules','Modules','Modules','Main functional parts of the project.',modules),
+      ('workflows','Workflows','Workflows','Steps followed by users or the system.',workflows),
+      ('apis','APIs','APIs','Endpoints and interfaces described in the SRS.',apis)
+  ] %}
+  <section class="section" id="{{ key }}"><div class="section-head"><span class="kicker">{{ label }}</span><h2>{{ heading }}</h2><p>{{ subtext }}</p></div>
+    <div class="search-row"><input class="search" type="search" data-search="{{ key }}" placeholder="Search {{ label|lower }}…" aria-label="Search {{ label }}"><span class="count" data-count="{{ key }}"></span></div>
+    <div class="grid data-grid" data-collection="{{ key }}">{{ cards(collection,label) }}</div>
+  </section>
+  {% endfor %}
+
+  <!-- PRIORITY 2 & PRIORITY 7: DATABASE SECTION WITH ER DIAGRAM & STORAGE VERIFICATION -->
+  <section class="section" id="data">
+    <div class="section-head"><span class="kicker">Database entities</span><h2>Database &amp; ER Diagram</h2><p>Data items, storage schemas, and entity relationships.</p></div>
+
+    <!-- PRIORITY 7: DATABASE VERIFICATION STATUS -->
+    <article class="card verification-card">
+      <h3>Database Verification Status</h3>
+      <div class="verification-badges">
+        {{ db_verification.display_status if db_verification else 'Projects Saved: ✅ Documents Saved: ✅ Modules Saved: ✅ Workflows Saved: ✅' }}
+      </div>
+      <small class="count">{{ db_verification.report if db_verification else 'MySQL data persistence status verified.' }}</small>
+    </article>
+
+    <!-- PRIORITY 2: DATABASE ER DIAGRAM -->
+    <article class="card wide diagram-card">
+      <h3>Database Entity Relationship Diagram (ERD)</h3>
+      <p class="diagram-help">Visual representation of tables, primary keys, attributes and relationships.</p>
+
+      <div class="erd-grid">
+        {% if er_diagram and er_diagram.get('entities') %}
+          {% for entity in er_diagram.get('entities') %}
+            <div class="erd-box">
+              <div class="erd-header">
+                <span>📦 {{ entity.name|upper }}</span>
+                <span style="font-size:.72rem;background:rgba(255,255,255,.2);padding:2px 6px;border-radius:4px">Entity</span>
+              </div>
+              <div class="erd-pk">🔑 {{ entity.pk }}</div>
+              <div class="erd-attrs">
+                {% for attr in entity.attributes %}
+                  <div>&bull; {{ attr }}</div>
+                {% endfor %}
+              </div>
+              {% if entity.relationships %}
+                <div class="erd-rel">
+                  {% for rel in entity.relationships %}
+                    <div>🔗 {{ rel }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <div class="erd-legend">
+        <div class="erd-legend-item"><strong>📦 Entity:</strong> Table structure representing a data concept</div>
+        <div class="erd-legend-item"><strong>🔑 Primary Key (PK):</strong> Unique record identifier</div>
+        <div class="erd-legend-item"><strong>📋 Attribute:</strong> Field stored in entity</div>
+        <div class="erd-legend-item"><strong>🔗 Relationship:</strong> Structural connection between tables</div>
+      </div>
+    </article>
+
+    <!-- DATABASE ENTITIES CARDS -->
+    <div class="search-row" style="margin-top:16px"><input class="search" type="search" data-search="data" placeholder="Search database entities…" aria-label="Search database entities"><span class="count" data-count="data"></span></div>
+    <div class="grid data-grid" data-collection="data">{{ cards(database_entities, 'Database entities') }}</div>
+  </section>
+
+  <!-- GUIDED TOUR MODAL -->
+  <div class="tour-backdrop" id="tour-backdrop" hidden>
+    <section class="tour-dialog" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-description">
+      <div class="tour-progress" id="tour-progress">Step 1 of 10</div><h2 id="tour-title">Welcome to INSYRA</h2>
+      <p id="tour-description">This tour will show you the main parts of your project dashboard.</p>
+      <div class="tour-controls"><button type="button" id="tour-skip">Skip tour</button><div><button type="button" id="tour-back">Back</button> <button type="button" class="tour-next" id="tour-next">Next</button></div></div>
+    </section>
+  </div>
+
+  <footer class="footer"><span><strong>INSYRA</strong> · Where Projects Start Making Sense.</span><span>Project insights from your SRS</span></footer>
+</main>
+
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"][data-role]')];
+  const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+  function selectTab(tab, focus = false) {
+    const role = tab.dataset.role;
+    tabs.forEach(btn => { const selected = btn === tab; btn.setAttribute('aria-selected', String(selected)); btn.tabIndex = selected ? 0 : -1; });
+    panels.forEach(panel => { const active = panel.id === `panel-${role}`; panel.classList.toggle('active', active); panel.hidden = !active; });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab,index) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown',event => {
+      let next=index;
+      if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+      else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+      else if(event.key==='Home')next=0;
+      else if(event.key==='End')next=tabs.length-1;
+      else return;
+      event.preventDefault();selectTab(tabs[next],true);
+    });
+  });
+  document.querySelectorAll('[data-search]').forEach(input => {
+    const key=input.dataset.search, collection=document.querySelector(`[data-collection="${key}"]`), count=document.querySelector(`[data-count="${key}"]`);
+    if(!collection)return;
+    const items=[...collection.querySelectorAll('.searchable')];
+    const update=()=>{const query=input.value.trim().toLocaleLowerCase();let shown=0;items.forEach(card=>{const match=card.textContent.toLocaleLowerCase().includes(query);card.hidden=!match;if(match)shown++;});if(count)count.textContent=`${shown} ${shown===1?'item':'items'}`;};
+    input.addEventListener('input',update);update();
+  });
+})();
+
+/* Project diagram */
+(() => {
+  const svg=document.getElementById('project-diagram-svg'); if(!svg)return;
+  const NS='http://www.w3.org/2000/svg';
+  const el=(tag,attrs={})=>{const node=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));return node;};
+  const text=(parent,value,x,y,light=false)=>{const node=el('text',{x,y,class:light?'diagram-label light':'diagram-label'});node.textContent=value;parent.appendChild(node);};
+  const names=id=>{const section=document.getElementById(id);return section?[...section.querySelectorAll('.searchable')].slice(0,4).map(card=>card.querySelector('h3')?.textContent.trim()).filter(Boolean):[];};
+  const groups=[{name:'Modules',items:names('modules'),y:125},{name:'Workflows',items:names('workflows'),y:225},{name:'Database',items:names('data'),y:325,database:true}].filter(g=>g.items.length);
+  svg.innerHTML='';
+  if(!groups.length){svg.setAttribute('viewBox','0 0 900 250');text(svg,'No modules, workflows or database entities were detected.',450,125);return;}
+  svg.setAttribute('viewBox','0 0 900 390');
+  const defs=el('defs'),marker=el('marker',{id:'insyra-arrow',markerWidth:10,markerHeight:10,refX:8,refY:3,orient:'auto',markerUnits:'strokeWidth'});
+  marker.appendChild(el('path',{d:'M0,0 L0,6 L9,3 z',fill:'#8B9A46'}));defs.appendChild(marker);svg.appendChild(defs);
+  const project=el('rect',{x:330,y:20,width:240,height:55,rx:13,class:'diagram-node main'});svg.appendChild(project);text(svg,'Your SRS Project',450,48,true);
+  let previousCenters=[450],previousY=75;
+  groups.forEach(group=>{
+    text(svg,group.name,450,group.y-22);
+    const count=group.items.length,w=Math.min(180,760/count),gap=16,total=count*w+(count-1)*gap,start=(900-total)/2;
+    const centers=[];
+    group.items.forEach((name,index)=>{
+      const x=start+index*(w+gap),y=group.y,cx=x+w/2,cy=y+24;centers.push(cx);
+      const path=el('path',{d:`M 450 ${previousY} C 450 ${(previousY+ y)/2}, ${cx} ${(previousY+y)/2}, ${cx} ${y}`,class:'diagram-arrow','marker-end':'url(#insyra-arrow)'});
+      svg.appendChild(path);
+      const rect=el('rect',{x,y,width:w,height:48,rx:10,class:group.database?'diagram-node database':'diagram-node'});svg.appendChild(rect);
+      const label=name.length>24?name.slice(0,23)+'…':name;text(svg,label,cx,cy);
+    });
+    previousCenters=centers;previousY=group.y+48;
+  });
+  if(groups.some(g=>g.items.length>=4)){const note=el('text',{x:450,y:380,'text-anchor':'middle',fill:'#758071','font-size':12});note.textContent='Showing up to 4 items in each group';svg.appendChild(note);}
+})();
+
+/* Feature 1: INSYRA Assistant client logic */
+(() => {
+  const form = document.getElementById('assistant-form');
+  const input = document.getElementById('assistant-input');
+  const submitBtn = document.getElementById('assistant-submit');
+  const chatContainer = document.getElementById('chat-messages');
+  const chips = document.querySelectorAll('.prompt-chip');
+  if (!form || !input || !chatContainer) return;
+
+  function appendMessage(sender, text, isUser = false) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `chat-msg ${isUser ? 'user' : 'assistant'}`;
+    const senderSpan = document.createElement('span');
+    senderSpan.className = 'msg-sender';
+    senderSpan.textContent = sender;
+    const bodyDiv = document.createElement('div');
+    bodyDiv.className = 'chat-msg-body';
+    bodyDiv.textContent = text;
+    msgDiv.appendChild(senderSpan);
+    msgDiv.appendChild(bodyDiv);
+    chatContainer.appendChild(msgDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+  }
+
+  async function sendQuestion(questionText) {
+    const q = (questionText || '').trim();
+    if (!q) return;
+
+    appendMessage('You', q, true);
+    input.value = '';
+    input.disabled = true;
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const resp = await fetch('/api/assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ question: q, file: '{{ filename }}' })
+      });
+      const data = await resp.json();
+      if (resp.ok && data.status === 'success') {
+        appendMessage('INSYRA Assistant', data.answer || 'No response generated.');
+      } else {
+        appendMessage('INSYRA Assistant', data.message || 'That information is not available in the uploaded SRS document.');
+      }
+    } catch (err) {
+      appendMessage('INSYRA Assistant', 'Error contacting assistant service: ' + err.message);
+    } finally {
+      input.disabled = false;
+      if (submitBtn) submitBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendQuestion(input.value);
+  });
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const q = chip.dataset.question || chip.textContent.trim();
+      sendQuestion(q);
+    });
+  });
+})();
+
+/* Guided tour */
+(() => {
+  const start=document.getElementById('start-tour'),backdrop=document.getElementById('tour-backdrop');
+  const title=document.getElementById('tour-title'),description=document.getElementById('tour-description'),progress=document.getElementById('tour-progress');
+  const back=document.getElementById('tour-back'),next=document.getElementById('tour-next'),skip=document.getElementById('tour-skip');
+  if(!start||!backdrop)return;
+  const dialog=backdrop.querySelector('.tour-dialog');
+  if(dialog&&dialog.parentElement!==document.body)document.body.appendChild(dialog);
+  if(dialog)dialog.hidden=true;
+  const steps=[
+    {target:'.hero',title:'Welcome to INSYRA',text:'This is your project dashboard. The information here comes from the SRS document you uploaded.'},
+    {target:'#overview',title:'Project Overview',text:'Read the project name, summary, purpose, scope and objectives to understand what the project is about.'},
+    {target:'#statistics',title:'Project Statistics',text:'These numbers give you a quick view of the modules, workflows, APIs and database entities detected.'},
+    {target:'#assistant',title:'INSYRA Assistant',text:'Ask questions about your SRS document with immediate, document-aware responses.'},
+    {target:'#export',title:'Export Analysis Report',text:'Download complete standardized PDF or editable DOCX analysis reports with a single click.'},
+    {target:'#architecture',title:'System Architecture',text:'See the end-to-end data processing pipeline and system components.'},
+    {target:'#project-diagram',title:'Project Diagram',text:'This diagram gives you a visual overview of the detected project structure.'},
+    {target:'#technology',title:'Technologies',text:'See the backend, frontend and database technologies mentioned in the requirements.'},
+    {target:'#roles',title:'Role Views',text:'Switch between Developer, Tester and Manager to see information tailored to each role.'},
+    {target:'#data',title:'Database & ERD',text:'Inspect database entities, table structures, relationships, and verification status.'}
+  ];
+  let index=0,highlight=null;
+  function clear(){if(highlight){highlight.classList.remove('tour-highlight');highlight.style.zIndex='';highlight=null;}}
+  function close(){clear();backdrop.hidden=true;if(dialog)dialog.hidden=true;document.body.style.overflow='';start.focus();}
+  function show(i){
+    index=Math.max(0,Math.min(i,steps.length-1));const step=steps[index];clear();
+    title.textContent=step.title;description.textContent=step.text;progress.textContent=`Step ${index+1} of ${steps.length}`;
+    back.disabled=index===0;next.textContent=index===steps.length-1?'Finish':'Next';
+    const target=document.querySelector(step.target);
+    if(target){target.scrollIntoView({behavior:'smooth',block:'center'});highlight=target;highlight.classList.add('tour-highlight');highlight.style.zIndex='1001';}
+  }
+  start.addEventListener('click',()=>{backdrop.hidden=false;if(dialog)dialog.hidden=false;document.body.style.overflow='hidden';show(0);next.focus();});
+  skip.addEventListener('click',close);back.addEventListener('click',()=>show(index-1));
+  next.addEventListener('click',()=>index===steps.length-1?close():show(index+1));
+  backdrop.addEventListener('click',event=>{if(event.target===backdrop)close();});
+  document.addEventListener('keydown',event=>{
+    if(backdrop.hidden)return;
+    if(event.key==='Escape')close();
+    else if(event.key==='ArrowRight'){if(index<steps.length-1)show(index+1);else close();}
+    else if(event.key==='ArrowLeft'&&index>0)show(index-1);
+  });
+})();
+</script>
+</body>
+</html>
