@@ -22,6 +22,28 @@ uploads/
 
 # IDE Files
 .vscode/
+## 📸 Project Screenshots
+
+### 1. INSYRA Homepage
+![Homepage](screenshots/homepage.png)
+
+### 2. Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 3. ER Diagram
+![ER Diagram](screenshots/er_diagram.png)
+
+### 4. System Architecture
+![Architecture Diagram](screenshots/architecture.png)
+
+### 5. Document Assistant
+![Document Assistant](screenshots/assistant.png)
+
+### 6. PDF Report Export
+![PDF Export](screenshots/pdf_export.png)
+
+### 7. Invalid SRS Validation
+![Invalid SRS Validation](screenshots/invalid_srs.png)
 .idea/
 
 # OS Files
