@@ -136,3 +136,27 @@ GitHub: https://github.com/codesbyshivani
 
 Tagline
 INSYRA – Where Projects Start Making Sense.
+---
+
+## 📸 Project Screenshots
+
+### 1. INSYRA Homepage
+![INSYRA Homepage](screenshots/homepage.png)
+
+### 2. Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 3. ER Diagram
+![ER Diagram](screenshots/er_diagram.png)
+
+### 4. System Architecture
+![System Architecture](screenshots/architecture.png)
+
+### 5. Document Assistant
+![Document Assistant](screenshots/assistant.png)
+
+### 6. PDF Report Export
+![PDF Report Export](screenshots/pdf_export.png)
+
+### 7. Invalid SRS Validation
+![Invalid SRS Validation](screenshots/invalid_srs.png)
